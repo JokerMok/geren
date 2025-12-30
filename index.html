@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JokerMok | AI Product Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f1a',
+                        cardBg: 'rgba(30, 41, 59, 0.5)',
+                        accent: '#8b5cf6',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #0b0f1a; }
+        .fixed-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: url('images/bg.jpg') no-repeat center center;
+            background-size: cover; opacity: 0.25;
+        }
+        .modal {
+            display: none; position: fixed; z-index: 100;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background-color: #1e293b; margin: 15% auto; padding: 25px;
+            border-radius: 24px; width: 320px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a855f7, #000000);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-purple-500/30">
+
+    <div class="fixed-bg"></div>
+
+    <nav class="fixed w-full bg-darkBg/70 backdrop-blur-xl z-40 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="text-xl font-bold tracking-tight hover:scale-105 transition-transform">JokerMok<span class="gradient-text">.</span></a>
+                <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
+                    <a href="index.html" class="nav-link text-slate-300 hover:text-white transition-colors">首页</a>
+                    <a href="#projects" class="nav-link text-slate-300 hover:text-white transition-colors">核心项目</a>
+                    <a href="connect.html" class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-black text-white px-5 py-2 rounded-full hover:from-purple-500 hover:to-black transition-all shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:scale-105">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        <span>联系我</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-16 px-4 text-center max-w-4xl mx-auto animate-fade-in">
+        <div class="w-36 h-36 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl mx-auto mb-10 group relative">
+            <img src="images/avatar.jpg" alt="Leo Avatar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkBg/50 to-transparent"></div>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-white animate-slide-up">
+            Hi, I'm <span class="gradient-text">JokerMok</span>
+        </h1>
+        <p class="text-xl text-slate-400 font-medium mb-10 animate-slide-up" style="animation-delay: 0.1s">90后 | INFJ | AI 产品应用搭建落地 | 预备准爸爸</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400 py-2 animate-slide-up" style="animation-delay: 0.2s">
+            用 AI × 个人系统 重构生产力
+        </h2>
+    </section>
+
+    <section id="projects" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-white tracking-tight">核心项目 (Selected Works)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <a class="card-hover block bg-slate-900/30 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-purple-500/30 transition-all group">
+                    <div class="bg-slate-800 h-48 relative overflow-hidden">
+                        <img src="images/project-1.png" alt="CJSZ" class="w-full h-full object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-4">
+                            <span class="bg-gradient-to-r from-purple-500/10 to-black/10 text-purple-400 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full border border-purple-500/20">Traffic Growth</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">项目一：微信小程序-场景识字*父母伴读</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">3天时间完成从零到一点开发上线，现在在备案中</p>
+                        <div class="flex gap-4 border-t border-white/5 pt-4">
+                            <div><div class="text-lg font-bold gradient-text">3 Day</div><div class="text-[9px] text-slate-500 uppercase tracking-wider font-bold mt-1">Timeframe</div></div>
+                            <div><div class="text-lg font-bold gradient-text">独立开发</div><div class="text-[9px] text-slate-500 uppercase tracking-wider font-bold mt-1">Exposures</div></div>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="card-hover block bg-slate-900/30 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-purple-500/30 transition-all group">
+                    <div class="bg-slate-800 h-48 relative overflow-hidden">
+                        <img src="images/project-2.png" alt="AI novel" class="w-full h-full object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex gap-2 mb-4">
+                            <span class="bg-gradient-to-r from-purple-500/10 to-black/10 text-purple-400 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full border border-purple-500/20">Visual AI</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">AI小说创享空间</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">你懂的</p>
+                        <div class="flex gap-4 border-t border-white/5 pt-4">
+                            <div><div class="text-lg font-bold gradient-text">开源本地部署</div><div class="text-[9px] text-slate-500 uppercase tracking-wider font-bold mt-1">Efficiency</div></div>
+                            <div><div class="text-lg font-bold gradient-text">内置多个模型和提示词</div><div class="text-[9px] text-slate-500 uppercase tracking-wider font-bold mt-1">Cost Gen</div></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-lg md:text-xl font-bold text-white mb-5 leading-tight tracking-tight">
+                正在寻找一位既懂业务又懂技术的 AI 产品经理？<br class="hidden md:block"/>欢迎链接，聊聊未来的增长可能性
+            </h2>
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <a href="https://x.com/jokerlancelot" target="_blank" class="flex items-center gap-2 bg-black text-white border border-white/10 px-6 py-3 rounded-full font-bold hover:bg-slate-900 transition-all hover:scale-105 active:scale-95 hover:border-purple-500/30 text-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    X 主页
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-6 text-center border-t border-white/5">
+        <p class="text-slate-600 text-xs tracking-widest font-medium uppercase">&copy; 2025 JokerMok. Built with Passion & AI.</p>
+    </footer>
+
+    <script>
+        function showWX() { document.getElementById('wxModal').style.display = "block"; document.body.style.overflow = "hidden"; }
+        function hideWX() { document.getElementById('wxModal').style.display = "none"; document.body.style.overflow = "auto"; }
+    </script>
+</body>
+</html>
